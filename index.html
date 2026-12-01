@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Nikita Miroshnichenko, software developer</title>
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0a1617">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f1a33'/%3E%3Cpath d='M18 50 Q18 32 24 28 L22 14 L31 23 Q32 22.6 33 23 L42 14 L40 28 Q46 32 46 50 Z' fill='%2305080f'/%3E%3Cellipse cx='27.5' cy='34' rx='2.6' ry='2.2' fill='%23f0b35b'/%3E%3Cellipse cx='36.5' cy='34' rx='2.6' ry='2.2' fill='%23f0b35b'/%3E%3C/svg%3E">
+<link rel="preload" href="assets/bg.webp" as="image">
+<style>
+@font-face{font-family:"Alegreya";src:url(fonts/alegreya-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Alegreya";src:url(fonts/alegreya-latin-500-normal.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"Alegreya";src:url(fonts/alegreya-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"Alegreya";src:url(fonts/alegreya-latin-400-italic.woff2) format("woff2");font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:"Alegreya Sans";src:url(fonts/alegreya-sans-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Alegreya Sans";src:url(fonts/alegreya-sans-latin-500-normal.woff2) format("woff2");font-weight:500;font-display:swap}
+:root{--night:#0a1617;--lantern:#f0b35b;--paper:#eee5d1;--mist:#93a1b8;
+  --serif:"Alegreya",Georgia,serif;--sans:"Alegreya Sans",ui-sans-serif,system-ui,sans-serif;
+  --mono:ui-monospace,"JetBrains Mono","Cascadia Code",Menlo,monospace}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--night);color:var(--paper);font:19px/1.5 var(--sans);-webkit-font-smoothing:antialiased}
+#gl{position:fixed;inset:0;width:100vw;height:100vh;display:block}
+.slide{position:fixed;inset:0;pointer-events:none;visibility:hidden;opacity:0}
+.slide>.stack,.slide>.hint,.slide>.cap,.slide>.tiers.bottom{position:absolute}
+.stack{display:flex;flex-direction:column;align-items:flex-start;gap:14px}
+.eyebrow{font:500 15px/1 var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--lantern)}
+h1,h2{font-family:var(--serif);font-weight:500;margin:0;letter-spacing:-.01em;text-shadow:0 2px 28px rgba(0,0,0,.75)}
+
+#s0 .stack{left:clamp(24px,6vw,96px);bottom:clamp(40px,9vh,110px)}
+#s0 h1{font-size:clamp(44px,8.6vw,138px);line-height:.95;max-width:62vw;color:var(--paper)}
+#s0 .lede{margin:6px 0 0;font-style:italic;font-family:var(--serif);font-size:clamp(18px,1.9vw,28px);color:var(--paper);opacity:.86;text-shadow:0 1px 14px rgba(0,0,0,.8)}
+.hint{left:50%;bottom:22px;transform:translateX(-50%);font:500 12px/1 var(--mono);letter-spacing:.3em;text-transform:uppercase;color:var(--lantern);opacity:.75;animation:bob 2.4s ease-in-out infinite}
+@keyframes bob{50%{transform:translate(-50%,6px)}}
+
+.ph .stack{left:clamp(24px,6vw,96px);top:clamp(24px,9vh,110px)}
+.ph h2{font-size:clamp(34px,5.6vw,92px);line-height:1}
+.ph .sub{margin:8px 0 0;max-width:44em;font:italic 400 clamp(16px,1.5vw,22px)/1.35 var(--serif);color:var(--paper);opacity:.82;text-shadow:0 1px 14px rgba(0,0,0,.85)}
+.cap{left:0;top:0;display:flex;flex-direction:column;gap:2px;will-change:transform}
+.cap b{font:500 clamp(16px,1.35vw,21px)/1.2 var(--serif);color:var(--paper);text-shadow:0 1px 10px rgba(0,0,0,.9)}
+.cap span{font:500 11px/1.3 var(--mono);letter-spacing:.08em;color:var(--lantern);opacity:.85;text-transform:uppercase}
+.tiers{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}
+.tiers button{font:500 11px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--paper);background:rgba(10,22,23,.55);border:1px solid rgba(238,229,209,.28);border-radius:999px;padding:7px 12px;cursor:pointer;backdrop-filter:blur(6px);transition:.2s}
+.tiers button:hover{border-color:var(--lantern);color:var(--lantern)}
+.tiers button.on{background:var(--lantern);border-color:var(--lantern);color:#2a1a05}
+.tiers.bottom{left:50%;bottom:clamp(20px,6vh,60px);transform:translateX(-50%);margin:0}
+.tiers-top{position:absolute;right:clamp(64px,7vw,120px);top:calc(4.5vh + 2px);display:flex;align-items:center;gap:12px}
+.tiers-top .tiers{margin-top:0}.tiers-top .tl{font:500 11px/1 var(--mono);letter-spacing:.18em;text-transform:uppercase;color:#93a1b8}
+.cr-ctl{gap:8px}
+.cr-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.cr-ctl input{flex:1 1 170px;min-width:0;font:500 13px var(--mono);color:var(--paper);background:rgba(10,22,23,.7);border:1px solid rgba(238,229,209,.28);border-radius:10px;padding:8px 12px;outline:none}
+.cr-ctl input:focus{border-color:var(--lantern)}
+.cr-ctl button{font:500 11px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:#2a1a05;background:var(--lantern);border:1px solid var(--lantern);border-radius:999px;padding:9px 14px;cursor:pointer;transition:.2s}
+.cr-ctl button.ghost{background:rgba(10,22,23,.55);color:var(--paper);border-color:rgba(238,229,209,.28)}
+.cr-ctl button.ghost:hover{border-color:var(--lantern);color:var(--lantern)}
+.cr-ctl button.ghost.on{border-color:var(--lantern);color:var(--lantern);box-shadow:0 0 14px rgba(240,179,91,.35)}
+.cr-ctl button:disabled{opacity:.35;cursor:default}
+.ph.chess .sub,#s4 .sub{max-width:26em}
+#ch-ui{left:clamp(24px,6vw,96px);top:46vh;width:min(30vw,340px);gap:10px}
+.ch-status{font:600 20px/1.2 var(--serif);color:var(--lantern);text-shadow:0 1px 12px rgba(0,0,0,.9)}
+.ch-moves{columns:2;list-style:none;margin:0;padding:0;font:500 12px/1.7 var(--mono);color:#c9d2e0;min-height:2.4em;text-shadow:0 1px 8px rgba(0,0,0,.9)}
+.ch-moves b{color:#93a1b8;font-weight:500}
+.ch-level{display:flex;flex-direction:column;gap:5px;font:500 11px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:#c9d2e0}
+.ch-level input{accent-color:var(--lantern);padding:0;width:100%;flex:none}
+.ch-note{margin:0;font:italic 400 15px/1.35 var(--serif);color:#c9d2e0;text-shadow:0 1px 10px rgba(0,0,0,.9)}
+#s3 h2{font-size:clamp(30px,3.6vw,58px)}
+#s3 .stack{top:4.5vh;gap:8px}
+#s3 .sub{margin-top:2px}
+#s4 .stack p,#s4 h2,#ch-ui{text-shadow:0 1px 14px rgba(0,0,0,.95),0 0 4px rgba(0,0,0,.65)}
+.cr-ctl .tiers{margin:0 0 0 auto;gap:5px}
+.cr-ctl .tiers button{padding:8px 10px;background:rgba(10,22,23,.55);color:var(--paper);border-color:rgba(238,229,209,.28)}
+.cr-ctl .tiers button.on{background:var(--lantern);color:#2a1a05;border-color:var(--lantern)}
+
+#s5 .sub{max-width:23em}
+#s5,#s5 *{user-select:none;-webkit-user-select:none}
+#s5 input{user-select:auto}
+#s6 .stack p,#s6 h2{text-shadow:0 1px 14px rgba(0,0,0,.95),0 0 4px rgba(0,0,0,.65)}
+#s6 .sub{max-width:26em}
+.ct{position:absolute;left:clamp(24px,6vw,96px);bottom:clamp(36px,9vh,100px);width:min(600px,88vw);display:grid;gap:12px}
+.ct .row{display:flex;align-items:stretch;gap:10px}
+.ct .main{flex:1;display:flex;align-items:center;gap:18px;padding:16px 22px;border-radius:14px;background:rgba(6,14,18,.80);border:1px solid rgba(240,179,91,.26);backdrop-filter:blur(10px);color:var(--paper);text-decoration:none;transition:border-color .25s,background .25s,transform .25s}
+.ct .main:hover,.ct .main:focus-visible{border-color:var(--lantern);background:rgba(28,18,6,.66);transform:translateX(5px);outline:none}
+.ct .k{font:500 11px/1 var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--lantern);min-width:7em}
+.ct .v{font:500 clamp(20px,2vw,28px)/1.1 var(--serif);overflow-wrap:anywhere}
+.ct .go{margin-left:auto;color:var(--lantern);font-size:20px;transition:transform .25s}
+.ct .main:hover .go{transform:translate(3px,-3px)}
+.ct .copy{font:500 11px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--paper);background:rgba(6,14,18,.80);border:1px solid rgba(238,229,209,.28);border-radius:14px;padding:0 16px;cursor:pointer;transition:.2s}
+.ct .copy:hover{border-color:var(--lantern);color:var(--lantern)}.ct .copy.ok{background:var(--lantern);border-color:var(--lantern);color:#2a1a05}
+.ct-note{margin:6px 2px 0;font:italic 400 15px/1.35 var(--serif);color:#c9d2e0;text-shadow:0 1px 10px rgba(0,0,0,.9)}
+#wa-ui{left:clamp(24px,6vw,96px);top:auto;bottom:5vh;width:min(38vw,430px);gap:9px;padding:14px 16px;border-radius:14px;background:rgba(6,14,18,.58);border:1px solid rgba(240,179,91,.22);backdrop-filter:blur(8px)}
+.cw-hud{display:flex;justify-content:space-between;align-items:baseline;font:500 13px var(--mono);color:#c9d2e0}
+.cw-hud small{color:#93a1b8}.cw-hud b{font:600 26px var(--serif);color:var(--lantern)}
+.cw-row{display:flex;gap:6px;flex-wrap:wrap}
+.cw-row button{font:500 11px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--paper);background:rgba(10,22,23,.55);border:1px solid rgba(238,229,209,.28);border-radius:999px;padding:8px 12px;cursor:pointer;transition:.2s}
+.cw-row button:hover{border-color:var(--lantern);color:var(--lantern)}
+.cw-row button.on{background:var(--lantern);border-color:var(--lantern);color:#2a1a05}
+.cw-slider{display:flex;flex-direction:column;gap:3px;font:500 11px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:#c9d2e0}
+.cw-slider b{color:var(--lantern);font-weight:600}.cw-slider input{accent-color:var(--lantern);padding:0;width:100%}
+.cw-note{margin:2px 0 0;font:italic 400 14px/1.35 var(--serif);color:#aab6c8}
+
+#dots{position:fixed;right:clamp(12px,2vw,28px);top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:14px;z-index:5}
+#dots button{width:10px;height:10px;padding:0;border-radius:50%;border:1.5px solid rgba(238,229,209,.55);background:transparent;cursor:pointer;transition:.25s}
+#dots button:hover{border-color:var(--lantern)}
+#dots button.on{background:var(--lantern);border-color:var(--lantern);box-shadow:0 0 12px var(--lantern);transform:scale(1.25)}
+.no-gl #gl{display:none}
+.no-gl .slide{position:static;visibility:visible!important;opacity:1!important;padding:2rem}
+.no-gl .slide>.stack,.no-gl .slide>.hint{position:static}
+#cr-ctl input{border-radius:6px;background:rgba(10,15,18,.85);border-color:rgba(238,229,209,.2)}
+#cr-ctl button{font:500 13px/1 var(--mono);letter-spacing:0;text-transform:none;border-radius:6px;padding:9px 14px;background:rgba(240,179,91,.12);color:var(--lantern);border-color:rgba(240,179,91,.55)}
+#cr-ctl button:hover{background:rgba(240,179,91,.2)}
+#cr-ctl button.ghost{background:rgba(10,15,18,.8);color:var(--paper);border-color:rgba(238,229,209,.2)}
+#cr-ctl button.ghost:hover{border-color:rgba(238,229,209,.45);color:var(--paper)}
+#cr-ctl button.ghost.on{border-color:rgba(240,179,91,.55);color:var(--lantern);box-shadow:none}
+.tiers-top .tiers{gap:0}
+.tiers-top .tiers button{font:500 12px/1 var(--mono);letter-spacing:0;text-transform:none;border-radius:0;backdrop-filter:none;background:rgba(10,15,18,.8);border-color:rgba(238,229,209,.2);margin-left:-1px;padding:7px 11px}
+.tiers-top .tiers button:first-child{border-radius:6px 0 0 6px}.tiers-top .tiers button:last-child{border-radius:0 6px 6px 0}
+.tiers-top .tiers button.on{background:rgba(240,179,91,.14);color:var(--lantern);border-color:rgba(240,179,91,.55);position:relative}
+.tiers-top .tl{letter-spacing:.08em}
+html,body{overscroll-behavior:none}
+.ch-top{display:contents}.ch-moves{order:1}.ch-top>.cr-row{order:2}.ch-level{order:3}.ch-note{order:4}
+#gl,.slide{touch-action:none}
+#gl{width:100%;height:100%}
+#dots button{position:relative}
+#dots button::after{content:"";position:absolute;inset:-9px}
+.touch #cr-ctl input{font-size:16px}
+@media (max-aspect-ratio:4/5){
+  .eyebrow{font-size:clamp(12px,2.4vw,15px);letter-spacing:.14em}
+  #s0 .stack{left:20px;right:20px;bottom:calc(84px + env(safe-area-inset-bottom))}
+  #s0 h1{font-size:clamp(40px,12.5vw,64px);max-width:none}
+  #s0 .lede{font-size:18px;line-height:1.4}
+  .hint{bottom:calc(52px + env(safe-area-inset-bottom))}
+  .ph .stack{left:16px;right:16px;top:calc(16px + env(safe-area-inset-top));gap:8px}
+  .ph h2{font-size:clamp(28px,8.4vw,64px)}
+  .ph .sub{font-size:clamp(15px,2.6vw,20px);max-width:none!important}
+  #s3 h2{font-size:clamp(26px,7.6vw,56px)}
+  #s3 .stack{top:calc(12px + env(safe-area-inset-top));gap:6px}
+  #s3 .sub{font-size:clamp(14px,2.4vw,18px)}
+  .tiers-top{right:16px;top:calc(10px + env(safe-area-inset-top))}
+  .tiers-top .tl{display:none}
+  .tiers-top .tiers button{font-size:11px;padding:6px 8px}
+  #cr-ctl{gap:6px}
+  #cr-ctl .cr-row{gap:6px}
+  #cr-ctl input{flex-basis:110px;padding:8px 10px}
+  #cr-ctl button{font-size:12px;padding:9px 10px}
+  #ch-ui{left:0;top:0;width:auto;gap:8px}
+  .ch-top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+  .ch-status{font-size:18px}
+  .ch-moves{columns:3;font-size:12px;line-height:1.5;min-height:3em}
+  .ch-note{font-size:14px}
+  #wa-ui{left:12px;right:12px;width:auto;bottom:calc(40px + env(safe-area-inset-bottom));padding:10px 12px;gap:7px}
+  .cw-note{font-size:13px}
+  .ct{left:16px;right:16px;width:auto;bottom:calc(48px + env(safe-area-inset-bottom));gap:10px}
+  .ct .main{gap:12px;padding:13px 14px;flex-wrap:wrap}
+  .ct .k{min-width:0;flex-basis:100%;font-size:10px}
+  .ct .v{font-size:clamp(16px,4.9vw,20px);overflow-wrap:normal;white-space:nowrap;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis}
+  .ct .go{font-size:18px}
+  .ct .copy{padding:0 12px}
+  .ct-note{font-size:14px}
+  #dots{top:auto;bottom:calc(12px + env(safe-area-inset-bottom));right:auto;left:50%;transform:translateX(-50%);flex-direction:row;gap:18px}
+}
+@media (max-height:500px) and (min-aspect-ratio:4/5){
+  .eyebrow{font-size:11px}
+  .ph .stack{top:14px;gap:6px}
+  .ph h2{font-size:clamp(24px,4.6vw,40px)}
+  .ph .sub{font-size:14px}
+  #s0 .stack{bottom:40px}
+  #s0 h1{font-size:clamp(36px,7vw,64px)}
+  #s0 .lede{font-size:16px}
+  .hint{bottom:12px}
+  #s3 .stack{max-width:56vw;right:auto}
+  .tiers-top{left:16px;right:auto;top:auto;bottom:12px}
+  .ct{bottom:12px;gap:6px;width:min(600px,70vw)}
+  .ct .main{padding:8px 16px}
+  .ct .v{font-size:19px}
+  .ct-note{margin-top:2px;font-size:13px}
+}
+@media (max-aspect-ratio:4/5) and (max-height:720px){
+  #s3 .sub{display:none}
+}
+body::before{content:"";position:fixed;inset:0;background:linear-gradient(to top,rgba(0,0,0,.4),transparent 24vh),radial-gradient(circle at 50% 50%,transparent 30vh,rgba(0,0,0,.5) 120vh),url(assets/bg.webp) center/cover no-repeat;transform:scale(1.06)}
+#gl{opacity:0;transition:opacity .8s ease}
+.live #gl{opacity:1}
+.instant #gl{transition:none}
+#s0{visibility:visible;opacity:1}
+#load{position:fixed;left:0;bottom:0;height:2px;width:0;background:var(--lantern);opacity:.75;transition:width .3s ease,opacity .6s ease;z-index:20;pointer-events:none}
+.live #load{opacity:0}
+</style>
+</head>
+<body>
+<canvas id="gl"></canvas>
+<div id="load"></div>
+
+<main>
+  <section class="slide" id="s0">
+    <div class="stack">
+      <p class="eyebrow">Software developer · Budapest</p>
+      <h1>Nikita Miroshnichenko</h1>
+      <p class="lede">I write Rust and Go: encrypted messengers, graphics, low-level tools. Everything on this page runs in your browser.</p>
+    </div>
+    <div class="hint" data-touch="swipe">scroll</div>
+  </section>
+  <section class="slide ph" id="s1">
+    <div class="stack"><p class="eyebrow">Boot menu</p><h2>An animated boot menu</h2>
+      <p class="sub">A rEFInd theme in C. A 12&nbsp;KB driver draws the animation into the UEFI framebuffer.</p></div>
+    <div class="cap main" id="boot-main"><b>refind-cat</b><span>C, no libc, no SSE. Tested in QEMU with OVMF.</span></div>
+  </section>
+  <section class="slide ph" id="s4">
+    <div class="stack"><p class="eyebrow">Chess</p><h2>Rust chess engine</h2>
+      <p class="sub">The board is ray-traced in a fragment shader. The rules and the engine are Rust compiled to WebAssembly. You play white.</p></div>
+    <div class="cap cr-ctl ch-ui" id="ch-ui">
+      <div class="ch-top"><div class="ch-status" id="ch-status"></div><div class="cr-row"><button id="ch-new">New game</button><button class="ghost" id="ch-undo">Undo</button></div></div>
+      <ol class="ch-moves" id="ch-moves"></ol>
+      <label class="ch-level"><span id="ch-level-label"></span><input type="range" id="ch-level" min="1" max="20" value="8"></label>
+      <p class="ch-note" data-touch="Tap a piece, then a square. Tap the water to feed the koi.">Click a piece, then a square. Click the water to feed the koi.</p>
+    </div>
+  </section>
+  <section class="slide ph" id="s3">
+    <div class="stack"><p class="eyebrow">Embertarn</p><h2>Double Ratchet</h2>
+      <p class="sub">A chat in Embertarn’s terminal style on a real Double Ratchet: X25519, HKDF-SHA256, XChaCha20-Poly1305.</p></div>
+    <div class="tiers-top"><span class="tl">Terminal</span><div class="tiers" role="group" aria-label="Terminal colour tier"><button data-t="0" class="on">truecolor</button><button data-t="1">256</button><button data-t="2">16</button><button data-t="3">ASCII</button></div></div>
+    <div class="cap cr-ctl" id="cr-ctl">
+      <div class="cr-row"><input id="cr-text" type="text" placeholder="Type a message…" value="See you at the old tree" maxlength="30" aria-label="Message"><button data-act="alice">Alice sends</button><button data-act="bob" disabled>Bob replies</button></div>
+      <div class="cr-row"><button data-act="story">▶ Play the demo</button><button data-act="steal" class="ghost">Steal Alice’s keys</button><button data-act="flip" class="ghost">Flip a bit</button><button data-act="reset" class="ghost">Reset</button>
+        </div>
+    </div>
+  </section>
+  <section class="slide ph" id="s5">
+    <div class="stack"><p class="eyebrow">4D knot</p><h2>A 4D knot<br>over water</h2>
+      <p class="sub">A four-dimensional knot projected into 3D, over an FFT ocean with a wave solver of its own. Grab it and drop it in.</p></div>
+    <div class="cap wa-ui" id="wa-ui">
+      <div class="cw-row" id="wa-shapes"><button data-shape="0" class="on">Lissajous</button><button data-shape="1">Knot 3·5</button><button data-shape="2">Knot 2·3</button></div>
+      <p class="cw-note" data-touch="Drag the knot, throw it, drop it in the water. Drag sideways across empty water to make waves.">Drag the knot, throw it, drop it in the water. Scroll while holding to push it away. Drag across empty water to make waves.</p>
+    </div>
+  </section>
+  <section class="slide ph" id="s6">
+    <div class="stack"><p class="eyebrow">Contact</p><h2>Get in touch</h2>
+      <p class="sub">Telegram or e-mail works best.</p></div>
+    <div class="ct" id="ct">
+      <div class="row"><a class="main" href="https://t.me/NikitaGodfrey" target="_blank" rel="noopener"><span class="k">Telegram</span><span class="v">@NikitaGodfrey</span><span class="go">↗</span></a></div>
+      <div class="row"><a class="main" href="mailto:onceallgone1488@gmail.com"><span class="k">E-mail</span><span class="v">onceallgone1488@gmail.com</span><span class="go">↗</span></a><button class="copy" type="button" data-copy="onceallgone1488@gmail.com">Copy</button></div>
+      <div class="row"><a class="main" href="https://github.com/TheSiriuss" target="_blank" rel="noopener"><span class="k">GitHub</span><span class="v">github.com/TheSiriuss</span><span class="go">↗</span></a></div>
+      <p class="ct-note">Nikita Miroshnichenko, Budapest. This page is plain WebGL2 and JavaScript, no frameworks.</p>
+    </div>
+  </section>
+</main>
+<nav id="dots" aria-label="Slides"></nav>
+<noscript><style>#gl{display:none}.slide{position:static;visibility:visible;opacity:1;padding:2rem}.slide>.stack,.slide>.hint{position:static}</style></noscript>
+<!--stamp--><script>window.__V="2ac2fd859a"</script>
+<script type="importmap">{"imports":{"./js/cards.js":"./js/cards.js?v=2ac2fd859a","./js/chess-engine.js":"./js/chess-engine.js?v=2ac2fd859a","./js/crypto.js":"./js/crypto.js?v=2ac2fd859a","./js/dimbg.js":"./js/dimbg.js?v=2ac2fd859a","./js/fireflies.js":"./js/fireflies.js?v=2ac2fd859a","./js/gl.js":"./js/gl.js?v=2ac2fd859a","./js/glsl.js":"./js/glsl.js?v=2ac2fd859a","./js/glyphs.js":"./js/glyphs.js?v=2ac2fd859a","./js/quality.js":"./js/quality.js?v=2ac2fd859a","./js/scenes/boot.js":"./js/scenes/boot.js?v=2ac2fd859a","./js/scenes/chess.js":"./js/scenes/chess.js?v=2ac2fd859a","./js/scenes/crypto.js":"./js/scenes/crypto.js?v=2ac2fd859a","./js/scenes/prologue.js":"./js/scenes/prologue.js?v=2ac2fd859a","./js/scenes/water.js":"./js/scenes/water.js?v=2ac2fd859a","./js/transitions/cipher.js":"./js/transitions/cipher.js?v=2ac2fd859a","./js/transitions/iris.js":"./js/transitions/iris.js?v=2ac2fd859a","./js/transitions/ripple.js":"./js/transitions/ripple.js?v=2ac2fd859a","./js/transitions/slice.js":"./js/transitions/slice.js?v=2ac2fd859a","./js/transitions/vortex.js":"./js/transitions/vortex.js?v=2ac2fd859a","./js/ver.js":"./js/ver.js?v=2ac2fd859a","./js/water/field.js":"./js/water/field.js?v=2ac2fd859a","./js/water/figure.js":"./js/water/figure.js?v=2ac2fd859a","./js/water/math.js":"./js/water/math.js?v=2ac2fd859a","./js/water/ocean.js":"./js/water/ocean.js?v=2ac2fd859a","./js/water/sky.js":"./js/water/sky.js?v=2ac2fd859a"}}</script>
+<script type="module" src="js/main.js?v=2ac2fd859a"></script><!--/stamp-->
+</body>
+</html>
